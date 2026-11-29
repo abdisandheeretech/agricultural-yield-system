@@ -674,14 +674,28 @@ if page == "Dashboard":
 
     gallery_columns = st.columns(3, gap="large")
 
-    for column, item in zip(gallery_columns, gallery_items):
-        with column:
-           local_image = BASE_DIR / item["filename"]
-            if local_image.exists():
-                st.image(str(local_image), use_container_width=True)
-            else:
-                st.warning(f"Gallery photograph not found: {item['filename']}")
+    gallery_columns = st.columns(3, gap="large")
 
+for column, item in zip(gallery_columns, gallery_items):
+    with column:
+        local_image = BASE_DIR / "assets" / item["filename"]
+
+        if local_image.exists():
+            st.image(str(local_image), use_container_width=True)
+        else:
+            st.warning(
+                f"Gallery photograph not found: {item['filename']}"
+            )
+
+        st.markdown(
+            textwrap.dedent(f"""
+                <div class="gallery-card">
+                    <h3>{item["title"]}</h3>
+                    <p>{item["description"]}</p>
+                </div>
+            """),
+            unsafe_allow_html=True
+        )
             st.markdown(
                 textwrap.dedent(f"""
                 <div class="gallery-card">
