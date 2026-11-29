@@ -676,7 +676,7 @@ if page == "Dashboard":
 
     for column, item in zip(gallery_columns, gallery_items):
         with column:
-            local_image = BASE_DIR / "assets" / item["filename"]
+           local_image = BASE_DIR / item["filename"]
             if local_image.exists():
                 st.image(str(local_image), use_container_width=True)
             else:
