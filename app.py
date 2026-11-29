@@ -16,8 +16,9 @@ st.set_page_config(
 )
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_FILE = BASE_DIR / "data" / "processed" / "garissa_complete_agricultural_dataset.csv"
-MODEL_FILE = BASE_DIR / "models" / "ridge_climate_soil_pipeline.joblib"
+
+DATA_FILE = BASE_DIR / "garissa_complete_agricultural_dataset.csv"
+MODEL_FILE = BASE_DIR / "ridge_climate_soil_pipeline.joblib"
 
 # ============================================================
 # 2. PROFESSIONAL THEME
